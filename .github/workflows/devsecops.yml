@@ -36,3 +36,14 @@ jobs:
 
       - name: Verify Docker Image
         run: docker image ls student-management
+
+        
+      - name: Trivy Security Scan
+        uses: aquasecurity/trivy-action@v0.36.0
+        with:
+          image-ref: 'student-management:${{ github.sha }}'
+          format: 'table'
+          exit-code: '1'
+          severity: 'CRITICAL'
+          ignore-unfixed: false
+          vuln-type: 'os,library'
